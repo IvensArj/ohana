@@ -1,0 +1,191 @@
+[data-page="login"] .site-main { display: flex; flex-direction: column; }
+
+.home-hero {
+  position: relative;
+  flex: 1;
+  min-height: clamp(590px, 47vw, 710px);
+  display: grid;
+  align-items: center;
+  isolation: isolate;
+  background-color: var(--royal-blue);
+  color: var(--pale);
+}
+
+.home-inner { position: relative; z-index: 1; }
+.home-copy {
+  width: min(55%, 610px);
+  padding: clamp(2.25rem, 5.75vw, 6rem) 0;
+}
+
+.home-lead h1 {
+  color: var(--pale);
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 4.8vw, 4.55rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  text-wrap: initial;
+}
+.home-lead h1 span { display: block; }
+.home-lead h1 span + span { color: var(--sunshine); }
+.home-lead p {
+  max-width: 34ch;
+  margin-top: 1.2rem;
+  font-size: clamp(1rem, 1.5vw, 1.21rem);
+}
+
+.home-copy .actions { margin-top: 1.55rem; }
+.home-copy .button { min-height: 50px; }
+.home-copy :focus-visible { outline-color: var(--white); }
+.home-caption { margin-top: 1rem; color: var(--pale); font-size: .8rem; font-weight: 750; }
+
+.home-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(64vw, 950px);
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.home-heart {
+  position: absolute;
+  bottom: 30%;
+  right: 34%;
+  width: min(62%, 530px);
+  height: auto;
+}
+.home-dog {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(76%, 690px);
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+}
+.home-star, .home-squiggle {
+  position: absolute;
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: var(--sky);
+  opacity: .44;
+}
+.home-star {
+  z-index: -1;
+  bottom: 2.5%;
+  left: 1.5%;
+  width: clamp(90px, 13.5vw, 190px);
+  transform: rotate(-13deg);
+  mask: url("../assets/mark-star.png") center / contain no-repeat;
+}
+.home-squiggle {
+  z-index: -1;
+  bottom: 0;
+  right: 20%;
+  width: 33%;
+  transform: rotate(14deg);
+  mask: url("../assets/mark-paw.png") center / contain no-repeat;
+}
+
+[data-hero-entrance] .home-lead { animation: lead-in 360ms var(--ease-out) both; }
+[data-hero-entrance] .home-heart { animation: heart-in 340ms var(--ease-out) 45ms both; }
+[data-hero-entrance] .home-dog { animation: dog-in 420ms var(--ease-out) 85ms both; }
+@keyframes lead-in { from { opacity: .72; transform: translateY(8px); } }
+@keyframes heart-in { from { opacity: .18; } }
+@keyframes dog-in { from { opacity: .72; transform: translateX(-10px); } }
+
+.account-view { padding-block: clamp(2rem, 5vw, 4.6rem); }
+.account-view h1 { max-width: 15ch; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.9rem, 3vw, 1.5rem); }
+.choice {
+  position: relative;
+  display: flex;
+  align-items: end;
+  min-height: 268px;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.25rem, 4vw, 2.4rem);
+  border-radius: var(--radius);
+}
+.choice-adoption { background-color: var(--sunshine); }
+.choice-org { background-color: var(--sky); }
+.choice h2 { max-width: 18ch; color: var(--deep-blue); font-size: clamp(1.55rem, 2.8vw, 2.3rem); }
+.choice p { max-width: 35ch; margin: .6rem 0 1.1rem; }
+.choice-shape {
+  position: absolute;
+  z-index: -1;
+  right: -.25rem;
+  top: -.3rem;
+  width: min(40%, 180px);
+  aspect-ratio: 1;
+  border-radius: 50% 50% 0 50%;
+  opacity: .68;
+}
+.choice-adoption .choice-shape { background-color: #ffeb9a; }
+.choice-org .choice-shape { background-color: #4f96e9; }
+.choice-shape::after {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  transform: rotate(14deg);
+  background-color: var(--deep-blue);
+}
+.choice-adoption .choice-shape::after { mask: url("../assets/mark-loop.png") center / contain no-repeat; }
+.choice-org .choice-shape::after { mask: url("../assets/brand-house-paw.png") center / contain no-repeat; }
+
+.registration {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr);
+  gap: clamp(1.5rem, 7vw, 6.7rem);
+  align-items: start;
+  padding-block: clamp(2rem, 5vw, 4.8rem);
+}
+.registration-aside { position: sticky; top: 1.5rem; }
+.registration-aside .intro { margin-bottom: 1.6rem; }
+.registration-shape {
+  display: grid;
+  place-items: center;
+  width: min(100%, 280px);
+  aspect-ratio: 1.45;
+  border-radius: 100vw 100vw 15px 15px;
+  color: var(--royal-blue);
+  background-color: var(--sunshine);
+}
+.registration-org .registration-shape { color: var(--deep-blue); background-color: var(--sky); }
+.registration-shape .brand-symbol { width: 32%; transform: rotate(-10deg); }
+.registration-content .field-group:first-child { padding-top: 0; }
+
+@media (761px <= width <= 980px) {
+  .home-copy { width: 49%; }
+  .home-lead p { max-width: 30ch; }
+  .home-copy .actions { flex-direction: column; }
+  .home-heart { right: 30%; }
+}
+
+@media (max-width: 760px) {
+  .home-hero { min-height: 0; display: flex; flex-direction: column; align-items: stretch; }
+  .home-copy { width: 100%; padding: clamp(2.15rem, 7vw, 3rem) 0 1.2rem; }
+  .home-lead h1 { font-size: clamp(2.12rem, 7.4vw, 3.8rem); }
+  .home-lead p { margin-top: .85rem; }
+  .home-copy .actions { margin-top: 1.1rem; }
+  .home-art { position: relative; flex: 1 0 clamp(218px, 62vw, 370px); width: 100%; margin-top: -.3rem; }
+  .home-heart { right: 34%; bottom: 23%; width: min(62%, 410px); }
+  .home-dog { width: min(72%, 400px); }
+  .home-star { left: 2%; bottom: 7%; width: min(25%, 140px); opacity: .27; }
+  .choice { min-height: 230px; }
+  .registration { grid-template-columns: 1fr; gap: .55rem; }
+  .registration-aside { position: static; }
+  .registration-shape { display: none; }
+}
+
+@media (max-width: 540px) {
+  .choices { grid-template-columns: 1fr; }
+  .choice { min-height: 210px; align-items: center; padding-right: 2.2rem; }
+  .choice-shape { width: min(30%, 120px); opacity: .42; }
+  .home-copy .actions { gap: .52rem; }
+  .home-copy .button { min-height: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-hero-entrance] :is(.home-lead, .home-heart, .home-dog) { animation: none; }
+}
